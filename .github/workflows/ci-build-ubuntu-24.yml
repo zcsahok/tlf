@@ -2,7 +2,7 @@ name: CI build for Ubuntu 24
 
 on:
   push:
-    branches: [ master ]
+#    branches: [ master ]
   pull_request:
     branches: [ master ]
 

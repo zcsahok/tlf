@@ -108,7 +108,33 @@ char *extract_wpx_prefix_impl(const char *checkcall) {
     return pxbuffer;
 }
 
+/**
+ * Extracts the district number from the last character of a prefix string.
+ *
+ * @param prefix A null-terminated string ending in a numeric digit.
+ * @return The integer value of the last character (0-9), or -1 if the
+ *         input is NULL, empty, or does not end with a digit.
+ */
 int districtnumber(const char *prefix) {
-    return prefix[strlen(prefix) - 1] - '0';
+    // Check for NULL pointer to prevent segmentation fault
+    if (prefix == NULL) {
+	return -1;
+    }
+
+    size_t len = strlen(prefix);
+
+    // Check for empty string to prevent underflow (len - 1)
+    if (len == 0) {
+	return -1;
+    }
+
+    char last_char = prefix[len - 1];
+
+    // Ensure the last character is actually a digit
+    if (!isdigit((unsigned char)last_char)) {
+	return -1;
+    }
+
+    return last_char - '0';
 }
 

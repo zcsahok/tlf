@@ -150,6 +150,10 @@ int addcall(struct qso_t *qso) {
     // if pfx number as multiplier
     if (pfxnummultinr > 0) {
 	pxnr = districtnumber(prefix);
+	if (pxnr < 0) {
+	    g_free(prefix);
+	    return cty;
+	}
 
 	pfxnumcntidx = lookup_country_in_pfxnummult_array(cty);
     }

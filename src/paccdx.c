@@ -62,6 +62,9 @@ int pacc_pa(void) {
     char *prefix = get_wpx_prefix(current_qso.call);
     pxnr = districtnumber(prefix);
     g_free(prefix);
+    if (pxnr < 0) {
+	return 0;
+    }
 
     int ctynr = getctynr(current_qso.call);
 

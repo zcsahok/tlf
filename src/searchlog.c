@@ -565,6 +565,9 @@ void displayWorkedZonesCountries(int z) {
 	char *prefix = get_wpx_prefix(current_qso.call);
 	pxnr = districtnumber(prefix);
 	g_free(prefix);
+	if (pxnr < 0) {
+	    return;
+	}
 
 	if ((ctynr == w_cty) ||
 		(ctynr == ve_cty) ||
@@ -601,6 +604,9 @@ void displayWorkedZonesCountries(int z) {
 	char *prefix = get_wpx_prefix(current_qso.call);
 	pxnr = districtnumber(prefix);
 	g_free(prefix);
+	if (pxnr < 0) {
+	    return;
+	}
 
 	pfxnumcntidx = -1;
 	int tbandidx = -1;

@@ -179,7 +179,7 @@ char *get_continent(const char *call) {
 char *get_wpx_prefix(const char *call) {
     char *normalized_call;
     getpfxindex(call, &normalized_call);
-    char *wpx_prefix = get_wpx_pfx(normalized_call);
+    char *wpx_prefix = extract_wpx_prefix_impl(normalized_call);
     free(normalized_call);
     return wpx_prefix;
 }

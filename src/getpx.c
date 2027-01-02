@@ -66,7 +66,7 @@ int letters_only(const char *call) {
  *
  * Note: Use get_wpx_prefix() instead, as it handles normalization.
  */
-char *get_wpx_pfx(const char *checkcall) {
+char *extract_wpx_prefix_impl(const char *checkcall) {
     int i;
     char portable = '\0';
     char *pxbuffer;

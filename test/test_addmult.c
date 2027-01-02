@@ -39,6 +39,10 @@ prefix_data *getctyinfo(const char *call) {
     return NULL;
 }
 
+char *get_wpx_prefix(const char *call) {
+    return strdup("PA1");
+}
+
 void checkexchange(struct qso_t *qso, bool interactive) {}
 
 contest_config_t config_focm;

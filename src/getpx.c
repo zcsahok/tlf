@@ -60,11 +60,13 @@ int letters_only(const char *call) {
     return 1;
 }
 
-/* parses checkcall string and returns new allocated buffer with
- * separated prefix string
- * ATTENTION: needs to be freed afterwards
+/* Parses a normalized callsign and returns its prefix
+ * in a newly allocated buffer.
+ * The caller is responsible for freeing the returned buffer.
+ *
+ * Note: Use get_wpx_prefix() instead, as it handles normalization.
  */
-char *get_wpx_prefix(const char *checkcall) {
+char *get_wpx_pfx(const char *checkcall) {
     int i;
     char portable = '\0';
     char *pxbuffer;

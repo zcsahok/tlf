@@ -31,7 +31,6 @@
 #include "bands.h"
 #include "focm.h"
 #include "getctydata.h"
-#include "getpx.h"
 #include "globalvars.h"
 #include "setcontest.h"
 #include "score.h"

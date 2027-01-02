@@ -37,6 +37,9 @@ char *get_ituzone(const char *call) {
 char *get_cqzone(const char *call) {
     return g_strdup("07");
 }
+char *get_wpx_prefix(const char *call) {
+    return strdup("PA1");
+}
 
 void checkexchange(struct qso_t *qso, bool interactive) {}
 

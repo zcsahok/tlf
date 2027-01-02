@@ -224,9 +224,24 @@ void test_is_wpx(void **state) {
 }
 
 void test_abnormal_call(void **state) {
-    int nr;
-    nr = getctynr("ET3AA/YOTA");
+    const char *call = "ET3AA/YOTA";
+
+    int nr = getctynr(call);
     assert_int_equal(getctynr("ET"), nr);
+
+    char *prefix = get_wpx_prefix(call);
+    assert_string_equal(prefix, "ET3");
+    g_free(prefix);
 }
 
+void test_abnormal_call2(void **state) {
+    const char *call = "DL1XYZ/PA";
+
+    int nr = getctynr(call);
+    assert_int_equal(getctynr("PA"), nr);
+
+    char *prefix = get_wpx_prefix(call);
+    assert_string_equal(prefix, "PA0");
+    g_free(prefix);
+}
 

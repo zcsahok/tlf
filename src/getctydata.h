@@ -27,6 +27,7 @@ prefix_data *getctyinfo(const char *call);
 char *get_ituzone(const char *call);
 char *get_cqzone(const char *call);
 char *get_continent(const char *call);
+char *get_wpx_prefix(const char *call);
 int getctynr(const char *call);
 int getctydata_pfx(const char *call);
 

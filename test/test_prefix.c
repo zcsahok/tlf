@@ -9,7 +9,7 @@ int letters_only(const char *call);
 
 #define check(call, pfx) \
     do { \
-	char *prefix = get_wpx_prefix(call); \
+	char *prefix = get_wpx_pfx(call); \
 	assert_string_equal(prefix, pfx); \
 	g_free(prefix); \
     } while (0)

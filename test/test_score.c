@@ -26,7 +26,6 @@
 void checkexchange(struct qso_t *qso, bool interactive) {}
 void clear_display() {}
 
-
 char *calc_continent(int zone);
 
 struct qso_t qso = { };

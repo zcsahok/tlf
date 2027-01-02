@@ -28,8 +28,8 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include "dxcc.h"
+#include "getpx.h"
 #include "globalvars.h"		// Includes glib.h and tlf.h
-#include "setcontest.h"
 
 /* check for calls which have no assigned country and no assigned zone,
  * e.g. airborn mobile /AM or maritime mobile /MM
@@ -174,6 +174,14 @@ char *get_cqzone(const char *call) {
 char *get_continent(const char *call) {
     prefix_data *pfx = getctyinfo(call);
     return g_strdup(pfx->continent);
+}
+
+char *get_wpx_prefix(const char *call) {
+    char *normalized_call;
+    getpfxindex(call, &normalized_call);
+    char *wpx_prefix = get_wpx_pfx(normalized_call);
+    free(normalized_call);
+    return wpx_prefix;
 }
 
 /* lookup dxcc cty number from callsign */
